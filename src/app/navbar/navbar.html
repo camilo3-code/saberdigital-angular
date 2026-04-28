@@ -1,0 +1,29 @@
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+    
+    <a routerLink="/" class="text-2xl font-bold text-blue-500 flex items-center gap-2">
+      🤖 SaberDigital
+    </a>
+
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+      <a routerLink="/" class="hover:text-blue-500 transition">Inicio</a>
+      <a routerLink="/catalogo" class="hover:text-blue-500 transition">Servicios</a>
+      <a routerLink="/gestion" class="hover:text-blue-500 transition">Gestión</a>
+      <a routerLink="/contacto" class="bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">Contactar</a>
+    </div>
+
+    <button (click)="toggleMenu()" class="md:hidden text-slate-700">
+      ☰
+    </button>
+
+  </nav>
+
+  <div *ngIf="menuAbierto" class="md:hidden border-t border-gray-100 bg-white">
+    <div class="container mx-auto px-6 py-4 flex flex-col gap-3 text-sm font-medium text-slate-700">
+      <a routerLink="/" (click)="toggleMenu()">Inicio</a>
+      <a routerLink="/catalogo" (click)="toggleMenu()">Servicios</a>
+      <a routerLink="/gestion" (click)="toggleMenu()">Gestión</a>
+      <a routerLink="/contacto" (click)="toggleMenu()">Contacto</a>
+    </div>
+  </div>
+</header>

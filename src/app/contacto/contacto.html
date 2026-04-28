@@ -1,0 +1,52 @@
+<div class="space-y-10 py-8">
+
+  <div class="text-center max-w-2xl mx-auto space-y-3">
+    <h1 class="text-4xl font-extrabold text-slate-900">Hablemos</h1>
+    <p class="text-lg text-slate-600">
+      ¿Tienes dudas sobre un servicio? Completa el formulario y te responderemos.
+    </p>
+  </div>
+
+  <div class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+
+    <form class="space-y-6" (ngSubmit)="enviarFormulario()">
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium text-slate-700">Nombre Completo *</label>
+        <input type="text" [(ngModel)]="nombre" name="nombre"
+               placeholder="Juan Pérez"
+               class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium text-slate-700">Correo Electrónico *</label>
+        <input type="email" [(ngModel)]="email" name="email"
+               placeholder="juan@email.com"
+               class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium text-slate-700">Mensaje *</label>
+        <textarea [(ngModel)]="mensaje" name="mensaje" rows="4"
+                  placeholder="Hola, estoy interesado en..."
+                  class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"></textarea>
+      </div>
+
+      <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+        <input type="checkbox" [(ngModel)]="aceptaPolitica" name="politica" class="accent-blue-500">
+        Acepto la política de privacidad.
+      </label>
+
+      <button type="submit"
+              class="w-full bg-slate-900 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-slate-700 transition">
+        Enviar Mensaje
+      </button>
+
+    </form>
+
+    <div *ngIf="enviado" class="mt-4 rounded-xl bg-green-50 border border-green-200 text-green-700 px-4 py-3 text-sm">
+      ✅ Mensaje enviado correctamente.
+    </div>
+
+  </div>
+</div>

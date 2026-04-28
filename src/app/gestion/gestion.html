@@ -1,0 +1,83 @@
+<div class="py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+    <!-- FORMULARIO -->
+    <div class="lg:col-span-2 bg-white rounded-3xl shadow-lg border border-gray-100 p-6">
+      <h2 class="text-2xl font-bold text-slate-900 mb-5">Crear servicio</h2>
+
+      <form (ngSubmit)="guardarServicio()" class="space-y-4">
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Nombre *</label>
+          <input type="text" [(ngModel)]="nombre" name="nombre"
+                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Categoría *</label>
+          <select [(ngModel)]="categoria" name="categoria"
+                  class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+            <option value="">Seleccione</option>
+            <option value="Educación">Educación</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Turismo">Turismo</option>
+            <option value="Comercial">Comercial</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Descripción *</label>
+          <textarea [(ngModel)]="descripcion" name="descripcion" rows="3"
+                    class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Imagen (URL)</label>
+          <input type="url" [(ngModel)]="imagen" name="imagen"
+                 placeholder="https://..."
+                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-600 transition">
+          Guardar servicio
+        </button>
+
+      </form>
+
+      <div *ngIf="guardado" class="mt-4 rounded-xl bg-green-50 border border-green-200 text-green-700 px-4 py-3 text-sm">
+        ✅ Servicio creado correctamente.
+      </div>
+    </div>
+
+    <!-- LISTA DE SERVICIOS -->
+    <div class="lg:col-span-3 bg-white rounded-3xl shadow-lg border border-gray-100 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-2xl font-bold text-slate-900">Servicios registrados</h2>
+        <span class="text-sm bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+          {{ servicios.length }} servicios
+        </span>
+      </div>
+
+      <div *ngIf="servicios.length === 0" class="text-slate-400 text-sm text-center py-10">
+        Aún no hay servicios registrados.
+      </div>
+
+      <div class="space-y-4">
+        <div *ngFor="let s of servicios; let i = index"
+             class="flex items-center justify-between border border-gray-100 rounded-2xl p-4">
+          <div>
+            <p class="font-semibold text-slate-900">{{ s.nombre }}</p>
+            <p class="text-xs text-blue-500">{{ s.categoria }}</p>
+            <p class="text-sm text-slate-600 mt-1">{{ s.descripcion }}</p>
+          </div>
+          <button (click)="eliminarServicio(i)"
+                  class="text-red-400 hover:text-red-600 text-sm font-medium ml-4">
+            Eliminar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
